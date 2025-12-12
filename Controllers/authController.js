@@ -11,7 +11,8 @@ export const showRegister = (req, res) => {
 };
 
 export const registerUser = async (req, res) => {
-  const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
   if (!email || !password) return res.send("All fields are required");
 
@@ -23,10 +24,15 @@ export const registerUser = async (req, res) => {
   await User.create({ email, password: hashed });
 
   res.redirect('/auth/login');
+  } catch (error) {
+    console.log(error)
+    return res.send(error.message);
+  }
 };
 
 export const loginUser = async (req, res) => {
-  const { email, password } = req.body;
+  try {
+    const { email, password } = req.body;
 
   if (!email || !password) return res.send("All fields are required");
 
@@ -40,4 +46,8 @@ export const loginUser = async (req, res) => {
 
   res.cookie("token", token, { httpOnly: true });
   res.redirect("/job/apply");
+  } catch (error) {
+    console.log(error)
+    return res.send(error.message);
+  }
 };
